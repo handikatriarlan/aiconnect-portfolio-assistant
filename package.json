@@ -1,0 +1,1 @@
+{"dependencies":{"@modelcontextprotocol/sdk":"^1.0.0"},"description":"Portfolio assistant built with TensorPass AI Connect Web Components and a small MCP server","name":"aiconnect-portfolio-assistant","private":true,"scripts":{"start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}

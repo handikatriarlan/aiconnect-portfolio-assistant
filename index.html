@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  A portfolio page with an AI Connect chat and no build step.
+  One script tag defines <aiconnect-chat>; the chat reads this site's
+  search_projects tool from the MCP server in server.mjs at /api/mcp and
+  answers on the visitor's own AI account (AI Wallet / OpenRouter sign-in).
+
+  Site key: create one with `npx @tensorpass/aiconnect site-key <domain>`
+  after signing in to TensorPass, then set it in data-site-key below
+  (or pass ?siteKey=tpk_... for a quick local try). Without a key the chat
+  still works for visitors with AI Wallet, but free answers stay off.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arlan Tri Handika — Portfolio assistant</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      defer
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+        display: grid;
+        gap: 16px;
+      }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+      p { margin: 0; color: #94a3b8; line-height: 1.6; }
+      aiconnect-chat { --aic-inline-height: 600px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Arlan Tri Handika</h1>
+      <p>
+        Software Engineer — Laravel, Node.js, React, Livewire. Ask the assistant about my
+        projects; it searches the portfolio data through this site's MCP tool and answers on
+        your own AI account via AI Connect.
+      </p>
+      <aiconnect-chat
+        id="chat"
+        variant="inline"
+        mcp="/api/mcp"
+        heading="Portfolio assistant"
+        credit
+        system="You answer questions about Arlan Tri Handika's portfolio. Always call search_projects before describing his experience, and only state facts the tool returns. Answer in the visitor's language."
+        suggestions='["What has Arlan built with Laravel?", "Any healthcare or hospital experience?", "Tell me about the DiGasss project"]'
+        tool-labels='{"search_projects": "Searching projects"}'
+      ></aiconnect-chat>
+    </main>
+    <script>
+      // Allow ?siteKey=tpk_... for local trials without editing the file.
+      const siteKey = new URLSearchParams(location.search).get('siteKey');
+      if (siteKey) document.getElementById('chat').setAttribute('site-key', siteKey);
+    </script>
+  </body>
+</html>
